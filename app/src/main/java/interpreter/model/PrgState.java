@@ -135,7 +135,6 @@ public class PrgState {
                 + "\n";
     }
 
-
     public String toLogString() {
         var sb = new StringBuilder();
         sb.append("Id: ").append(id).append("\n");

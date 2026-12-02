@@ -3,7 +3,6 @@ package interpreter.model.stmt;
 import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
 import interpreter.model.exp.IExp;
-
 import java.util.Optional;
 
 public record PrintStmt(IExp exp) implements IStmt {

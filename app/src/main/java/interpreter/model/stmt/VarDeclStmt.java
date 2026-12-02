@@ -3,7 +3,6 @@ package interpreter.model.stmt;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
 import interpreter.model.type.IType;
-
 import java.util.Optional;
 
 public record VarDeclStmt(String name, IType type) implements IStmt {

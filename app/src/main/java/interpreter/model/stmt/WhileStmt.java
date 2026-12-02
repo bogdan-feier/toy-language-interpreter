@@ -6,7 +6,6 @@ import interpreter.model.PrgState;
 import interpreter.model.exp.IExp;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
-
 import java.util.Optional;
 
 public record WhileStmt(IExp cond, IStmt body) implements IStmt {

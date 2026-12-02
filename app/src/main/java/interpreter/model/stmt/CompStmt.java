@@ -1,7 +1,6 @@
 package interpreter.model.stmt;
 
 import interpreter.model.PrgState;
-
 import java.util.Optional;
 
 public record CompStmt(IStmt first, IStmt second) implements IStmt {
