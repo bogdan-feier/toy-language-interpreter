@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import interpreter.exceptions.ADTException;
 import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -42,5 +44,13 @@ public class MyListTest {
         list.add(10);
         list.toList().clear();
         assertEquals(1, list.size());
+    }
+
+    @Test
+    void concurrentAddsLoseNoValue() {
+        try (var executor = Executors.newFixedThreadPool(8)) {
+            IntStream.range(0, 10_000).forEach(i -> executor.submit(() -> list.add(i)));
+        }
+        assertEquals(10_000, list.size());
     }
 }

@@ -67,4 +67,26 @@ public class MyDictionaryTest {
         dict.put("b", 2);
         assertEquals(Map.of("a", 1), copy);
     }
+
+    @Test
+    void copyHasTheSameEntries() {
+        dict.put("a", 1);
+        dict.put("b", 2);
+        assertEquals(Map.of("a", 1, "b", 2), dict.copy().toMap());
+    }
+
+    @Test
+    void copyIsANewIndependentDictionary() throws ADTException {
+        dict.put("a", 1);
+        IDictionary<String, Integer> copy = dict.copy();
+        assertNotSame(dict, copy);
+
+        copy.update("a", 99);
+        copy.put("b", 2);
+        assertEquals(1, dict.lookup("a"));
+        assertFalse(dict.isDefined("b"));
+
+        dict.put("c", 3);
+        assertFalse(copy.isDefined("c"));
+    }
 }
