@@ -26,7 +26,7 @@ public class MyDictionary<K, V> implements IDictionary<K, V> {
     }
 
     @Override
-    public void update(K key, V value) throws ADTException {
+    public synchronized void update(K key, V value) throws ADTException {
         if (!map.containsKey(key)) {
             throw new ADTException("cannot update undefined key " + key);
         }
