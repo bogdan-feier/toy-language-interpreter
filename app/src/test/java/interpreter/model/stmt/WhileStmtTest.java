@@ -3,7 +3,6 @@ package interpreter.model.stmt;
 import static org.junit.jupiter.api.Assertions.*;
 
 import interpreter.controller.Controller;
-import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
 import interpreter.model.exp.ArithExp;
@@ -42,20 +41,20 @@ class WhileStmtTest {
                 new CompStmt(new AssignStmt("v", num(n)), new WhileStmt(condition, body)));
     }
 
-    private PrgState run(IStmt program) throws MyException {
+    private PrgState run(IStmt program) throws Exception {
         PrgState state = PrgState.of(program);
         new Controller(new Repository(state, dir.resolve("log.txt").toString()), false).allStep();
         return state;
     }
 
-    private static PrgState emptyState() throws MyException {
+    private static PrgState emptyState() throws Exception {
         PrgState state = PrgState.of(new NopStmt());
         state.getExeStack().pop();
         return state;
     }
 
     @Test
-    void trueConditionPushesTheLoopAndThenTheBody() throws MyException {
+    void trueConditionPushesTheLoopAndThenTheBody() throws Exception {
         PrgState state = emptyState();
         IStmt body = new PrintStmt(num(1));
         var loop = new WhileStmt(bool(true), body);
@@ -66,34 +65,34 @@ class WhileStmtTest {
     }
 
     @Test
-    void falseConditionPushesNothing() throws MyException {
+    void falseConditionPushesNothing() throws Exception {
         PrgState state = emptyState();
         new WhileStmt(bool(false), new PrintStmt(num(1))).execute(state);
         assertTrue(state.getExeStack().isEmpty());
     }
 
     @Test
-    void nonBooleanConditionThrows() throws MyException {
+    void nonBooleanConditionThrows() throws Exception {
         PrgState state = emptyState();
         var loop = new WhileStmt(num(1), new NopStmt());
         assertThrows(StatementException.class, () -> loop.execute(state));
     }
 
     @Test
-    void loopThatRunsZeroTimesPrintsNothing() throws MyException {
+    void loopThatRunsZeroTimesPrintsNothing() throws Exception {
         PrgState state = run(countdown(0));
         assertEquals(0, state.getOut().size());
     }
 
     @Test
-    void loopThatRunsOnceHasOneIteration() throws MyException {
+    void loopThatRunsOnceHasOneIteration() throws Exception {
         PrgState state = run(countdown(1));
         assertEquals(1, state.getOut().size());
         assertEquals(new IntValue(1), state.getOut().get(0));
     }
 
     @Test
-    void loopThatRunsSeveralTimesCountsDownToZero() throws MyException {
+    void loopThatRunsSeveralTimesCountsDownToZero() throws Exception {
         PrgState state = run(countdown(3));
         assertEquals(3, state.getOut().size());
         assertEquals(new IntValue(3), state.getOut().get(0));

@@ -182,4 +182,21 @@ public class Examples {
                                             "v",
                                             new ArithExp(ArithOp.SUB, variable("v"), num(1))))),
                     new PrintStmt(variable("v")));
+
+    // Ex11: int v; Ref int a; v = 10; new(a, 22);
+    //       fork(wH(a, 30); v = 32; print(v); print(rH(a))); print(v); print(rH(a))
+    public static final IStmt EX11 =
+            seq(
+                    new VarDeclStmt("v", new IntType()),
+                    new VarDeclStmt("a", new RefType(new IntType())),
+                    new AssignStmt("v", num(10)),
+                    new NewStmt("a", num(22)),
+                    new ForkStmt(
+                            seq(
+                                    new WriteHeapStmt("a", num(30)),
+                                    new AssignStmt("v", num(32)),
+                                    new PrintStmt(variable("v")),
+                                    new PrintStmt(new ReadHeapExp(variable("a"))))),
+                    new PrintStmt(variable("v")),
+                    new PrintStmt(new ReadHeapExp(variable("a"))));
 }

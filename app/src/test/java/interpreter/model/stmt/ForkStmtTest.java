@@ -39,7 +39,7 @@ class ForkStmtTest {
     }
 
     @Test
-    void aChangeInTheParentIsNotSeenByTheChild() throws MyException {
+    void parentChangeIsNotSeenByTheChild() throws MyException {
         PrgState parent = PrgState.of(new NopStmt());
         new VarDeclStmt("v", new IntType()).execute(parent);
 

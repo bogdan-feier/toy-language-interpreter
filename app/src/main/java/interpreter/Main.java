@@ -23,7 +23,8 @@ public class Main {
                         Examples.EX7,
                         Examples.EX8,
                         Examples.EX9,
-                        Examples.EX10);
+                        Examples.EX10,
+                        Examples.EX11);
         TextMenu menu = new TextMenu();
         menu.addCommand(new ExitCommand("0", "exit"));
         for (int i = 0; i < programs.size(); i++) {
