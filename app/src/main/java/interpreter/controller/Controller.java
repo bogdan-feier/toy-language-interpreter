@@ -15,14 +15,14 @@ public class Controller {
     }
 
     public void allStep() throws MyException {
-        PrgState prg = repo.getCrtPrg();
-        repo.logPrgStateExec();
+        PrgState prg = repo.getPrgList().get(0);
+        repo.logPrgStateExec(prg);
         display(prg);
-        while (!prg.getExeStack().isEmpty()) {
+        while (prg.isNotCompleted()) {
             prg.oneStep();
-            repo.logPrgStateExec();
+            repo.logPrgStateExec(prg);
             collectGarbage(prg);
-            repo.logPrgStateExec();
+            repo.logPrgStateExec(prg);
             display(prg);
         }
     }
