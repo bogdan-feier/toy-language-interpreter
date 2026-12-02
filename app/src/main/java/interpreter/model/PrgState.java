@@ -1,5 +1,7 @@
 package interpreter.model;
 
+import interpreter.exceptions.MyException;
+import interpreter.exceptions.StatementException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.adt.IList;
@@ -12,6 +14,7 @@ import interpreter.model.stmt.IStmt;
 import interpreter.model.value.IValue;
 import interpreter.model.value.StringValue;
 import java.io.BufferedReader;
+import java.util.Optional;
 import java.util.TreeMap;
 
 public class PrgState {
@@ -21,6 +24,12 @@ public class PrgState {
     private IDictionary<StringValue, BufferedReader> fileTable;
     private IHeap heap;
     private final IStmt originalProgram;
+    private final int id;
+    private static int nextId = 1;
+
+    private static synchronized int newId() {
+        return nextId++;
+    }
 
     public PrgState(
             IStack<IStmt> exeStack,
@@ -35,6 +44,7 @@ public class PrgState {
         this.fileTable = fileTable;
         this.heap = heap;
         this.originalProgram = program;
+        this.id = newId();
         exeStack.push(program);
     }
 
@@ -46,6 +56,22 @@ public class PrgState {
                 new MyDictionary<>(),
                 new MyHeap(),
                 program);
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public boolean isNotCompleted() {
+        return !exeStack.isEmpty();
+    }
+
+    public Optional<PrgState> oneStep() throws MyException {
+        if (exeStack.isEmpty()) {
+            throw new StatementException("program state stack is empty");
+        }
+        IStmt crtStmt = exeStack.pop();
+        return crtStmt.execute(this);
     }
 
     public IStack<IStmt> getExeStack() {
@@ -94,7 +120,9 @@ public class PrgState {
 
     @Override
     public String toString() {
-        return "ExeStack: "
+        return "Id: "
+                + id
+                + "\nExeStack: "
                 + exeStack
                 + "\nSymTable: "
                 + symTable
@@ -107,8 +135,10 @@ public class PrgState {
                 + "\n";
     }
 
+
     public String toLogString() {
         var sb = new StringBuilder();
+        sb.append("Id: ").append(id).append("\n");
         sb.append("ExeStack:\n");
         exeStack.toList().forEach(s -> sb.append(s).append("\n"));
         sb.append("SymTable:\n");

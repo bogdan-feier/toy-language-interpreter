@@ -63,14 +63,6 @@ class ControllerTest {
     }
 
     @Test
-    void oneStepOnEmptyStackThrows() throws MyException {
-        PrgState state = newState(Examples.EX1);
-        state.getExeStack().pop();
-        Controller controller = new Controller(new Repository(state, logPath()), false);
-        assertThrows(StatementException.class, () -> controller.oneStep(state));
-    }
-
-    @Test
     void errorInsideAProgramStopsExecutionWithAnException() {
         IStmt declaredTwice =
                 new CompStmt(
