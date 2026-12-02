@@ -8,10 +8,11 @@ import interpreter.model.type.IntType;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 import java.io.IOException;
+import java.util.Optional;
 
 public record ReadFileStmt(IExp exp, String varName) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
         if (!symTable.isDefined(varName)) {
             throw new StatementException("readFile: variable " + varName + " was not declared");
@@ -36,7 +37,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
         } catch (NumberFormatException e) {
             throw new StatementException("readFile: a line of " + fileName + " is not an integer");
         }
-        return state;
+        return Optional.empty();
     }
 
     @Override

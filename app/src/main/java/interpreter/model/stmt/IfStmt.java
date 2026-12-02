@@ -7,15 +7,17 @@ import interpreter.model.exp.IExp;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
 
+import java.util.Optional;
+
 public record IfStmt(IExp cond, IStmt thenS, IStmt elseS) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         IValue c = cond.eval(state.getSymTable(), state.getHeap());
         if (!(c instanceof BoolValue(boolean b))) {
             throw new StatementException("condition is not a boolean");
         }
         state.getExeStack().push(b ? thenS : elseS);
-        return state;
+        return Optional.empty();
     }
 
     @Override
