@@ -1,6 +1,7 @@
 package interpreter.model.stmt;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;

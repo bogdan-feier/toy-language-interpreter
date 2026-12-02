@@ -1,6 +1,7 @@
 package interpreter.model.adt;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import interpreter.exceptions.ADTException;
 import java.util.List;

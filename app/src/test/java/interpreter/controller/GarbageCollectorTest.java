@@ -1,6 +1,7 @@
 package interpreter.controller;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import interpreter.model.type.IntType;
 import interpreter.model.type.RefType;

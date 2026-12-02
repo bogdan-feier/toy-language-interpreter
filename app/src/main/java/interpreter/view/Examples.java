@@ -1,7 +1,26 @@
 package interpreter.view;
 
-import interpreter.model.exp.*;
-import interpreter.model.stmt.*;
+import interpreter.model.exp.ArithExp;
+import interpreter.model.exp.ArithOp;
+import interpreter.model.exp.IExp;
+import interpreter.model.exp.ReadHeapExp;
+import interpreter.model.exp.RelOp;
+import interpreter.model.exp.RelationalExp;
+import interpreter.model.exp.ValueExp;
+import interpreter.model.exp.VarExp;
+import interpreter.model.stmt.AssignStmt;
+import interpreter.model.stmt.CloseRFileStmt;
+import interpreter.model.stmt.CompStmt;
+import interpreter.model.stmt.ForkStmt;
+import interpreter.model.stmt.IStmt;
+import interpreter.model.stmt.IfStmt;
+import interpreter.model.stmt.NewStmt;
+import interpreter.model.stmt.OpenRFileStmt;
+import interpreter.model.stmt.PrintStmt;
+import interpreter.model.stmt.ReadFileStmt;
+import interpreter.model.stmt.VarDeclStmt;
+import interpreter.model.stmt.WhileStmt;
+import interpreter.model.stmt.WriteHeapStmt;
 import interpreter.model.type.BoolType;
 import interpreter.model.type.IntType;
 import interpreter.model.type.RefType;
@@ -64,27 +83,16 @@ public class Examples {
     // fileExample: string varf; varf = "<fileName>"; openRFile(varf); int varc;
     //   readFile(varf, varc); print(varc); readFile(varf, varc); print(varc); closeRFile(varf)
     public static IStmt fileExample(String fileName) {
-        return new CompStmt(
+        return seq(
                 new VarDeclStmt("varf", new StringType()),
-                new CompStmt(
-                        new AssignStmt("varf", new ValueExp(new StringValue(fileName))),
-                        new CompStmt(
-                                new OpenRFileStmt(new VarExp("varf")),
-                                new CompStmt(
-                                        new VarDeclStmt("varc", new IntType()),
-                                        new CompStmt(
-                                                new ReadFileStmt(new VarExp("varf"), "varc"),
-                                                new CompStmt(
-                                                        new PrintStmt(new VarExp("varc")),
-                                                        new CompStmt(
-                                                                new ReadFileStmt(
-                                                                        new VarExp("varf"), "varc"),
-                                                                new CompStmt(
-                                                                        new PrintStmt(
-                                                                                new VarExp("varc")),
-                                                                        new CloseRFileStmt(
-                                                                                new VarExp(
-                                                                                        "varf"))))))))));
+                new AssignStmt("varf", new ValueExp(new StringValue(fileName))),
+                new OpenRFileStmt(new VarExp("varf")),
+                new VarDeclStmt("varc", new IntType()),
+                new ReadFileStmt(new VarExp("varf"), "varc"),
+                new PrintStmt(new VarExp("varc")),
+                new ReadFileStmt(new VarExp("varf"), "varc"),
+                new PrintStmt(new VarExp("varc")),
+                new CloseRFileStmt(new VarExp("varf")));
     }
 
     // Ex4: the file example on test.in

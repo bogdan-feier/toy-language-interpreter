@@ -1,6 +1,7 @@
 package interpreter.model.value;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import interpreter.model.type.BoolType;
 import interpreter.model.type.IntType;
