@@ -24,7 +24,8 @@ public record IfStmt(IExp cond, IStmt thenS, IStmt elseS) implements IStmt {
     }
 
     @Override
-    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv)
+            throws MyException {
         if (!cond.typecheck(typeEnv).equals(new BoolType())) {
             throw new TypeCheckException("the condition of " + this + " is not a boolean");
         }

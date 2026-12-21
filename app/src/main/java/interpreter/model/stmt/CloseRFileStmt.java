@@ -33,9 +33,11 @@ public record CloseRFileStmt(IExp exp) implements IStmt {
     }
 
     @Override
-    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv)
+            throws MyException {
         if (!exp.typecheck(typeEnv).equals(new StringType())) {
-            throw new TypeCheckException("closeRFile: the argument of " + this + " is not a string");
+            throw new TypeCheckException(
+                    "closeRFile: the argument of " + this + " is not a string");
         }
         return typeEnv;
     }

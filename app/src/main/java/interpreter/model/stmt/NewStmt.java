@@ -38,7 +38,8 @@ public record NewStmt(String varName, IExp exp) implements IStmt {
     }
 
     @Override
-    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv)
+            throws MyException {
         if (!typeEnv.isDefined(varName)) {
             throw new TypeCheckException("new: variable " + varName + " is not declared");
         }
@@ -46,8 +47,10 @@ public record NewStmt(String varName, IExp exp) implements IStmt {
         IType typeExp = exp.typecheck(typeEnv);
         if (!typeVar.equals(new RefType(typeExp))) {
             throw new TypeCheckException(
-                    "new: the variable has type " + typeVar
-                            + ", the expression has type " + typeExp);
+                    "new: the variable has type "
+                            + typeVar
+                            + ", the expression has type "
+                            + typeExp);
         }
         return typeEnv;
     }

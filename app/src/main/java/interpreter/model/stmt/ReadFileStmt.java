@@ -45,7 +45,8 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
     }
 
     @Override
-    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv)
+            throws MyException {
         if (!exp.typecheck(typeEnv).equals(new StringType())) {
             throw new TypeCheckException("readFile: the file name in " + this + " is not a string");
         }

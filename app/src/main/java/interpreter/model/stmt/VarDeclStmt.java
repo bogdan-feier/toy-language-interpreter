@@ -20,7 +20,8 @@ public record VarDeclStmt(String name, IType type) implements IStmt {
     }
 
     @Override
-    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv)
+            throws MyException {
         if (typeEnv.isDefined(name)) {
             throw new TypeCheckException("variable " + name + " is already declared");
         }

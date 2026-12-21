@@ -35,7 +35,8 @@ public record OpenRFileStmt(IExp exp) implements IStmt {
     }
 
     @Override
-    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv)
+            throws MyException {
         if (!exp.typecheck(typeEnv).equals(new StringType())) {
             throw new TypeCheckException("openRFile: the argument of " + this + " is not a string");
         }

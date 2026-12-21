@@ -29,7 +29,8 @@ public record AssignStmt(String id, IExp exp) implements IStmt {
     }
 
     @Override
-    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv)
+            throws MyException {
         if (!typeEnv.isDefined(id)) {
             throw new TypeCheckException("variable " + id + " is not declared");
         }
@@ -37,8 +38,12 @@ public record AssignStmt(String id, IExp exp) implements IStmt {
         IType typeExp = exp.typecheck(typeEnv);
         if (!typeVar.equals(typeExp)) {
             throw new TypeCheckException(
-                    "assignment " + this + ": the variable has type " + typeVar
-                            + ", the expression has type " + typeExp);
+                    "assignment "
+                            + this
+                            + ": the variable has type "
+                            + typeVar
+                            + ", the expression has type "
+                            + typeExp);
         }
         return typeEnv;
     }

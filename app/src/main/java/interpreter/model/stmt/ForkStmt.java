@@ -5,7 +5,6 @@ import interpreter.model.PrgState;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.MyStack;
 import interpreter.model.type.IType;
-
 import java.util.Optional;
 
 public record ForkStmt(IStmt stmt) implements IStmt {
@@ -23,7 +22,8 @@ public record ForkStmt(IStmt stmt) implements IStmt {
     }
 
     @Override
-    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv)
+            throws MyException {
         stmt.typecheck(typeEnv.copy());
         return typeEnv;
     }

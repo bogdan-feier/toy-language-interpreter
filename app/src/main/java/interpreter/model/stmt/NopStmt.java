@@ -3,7 +3,6 @@ package interpreter.model.stmt;
 import interpreter.model.PrgState;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.type.IType;
-
 import java.util.Optional;
 
 public record NopStmt() implements IStmt {
