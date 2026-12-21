@@ -79,6 +79,8 @@ public class ProgramViewController {
         } else {
             prgStateIds.getSelectionModel().selectFirst();
         }
+        // the listener runs only when the selected id changes, so redraw the thread here
+        showState(prgStateIds.getSelectionModel().getSelectedItem());
     }
 
     private void showState(Integer id) {

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="interpreter.view.gui.SelectProgramController"
+      spacing="10" prefWidth="760" prefHeight="420">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+    <Label text="Select a program:"/>
+    <ListView fx:id="programs" VBox.vgrow="ALWAYS"/>
+    <HBox alignment="CENTER_RIGHT">
+        <Button fx:id="runButton" text="Run" defaultButton="true" onAction="#handleRun"/>
+    </HBox>
+</VBox>

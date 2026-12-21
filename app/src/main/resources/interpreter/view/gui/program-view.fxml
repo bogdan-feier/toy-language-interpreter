@@ -11,7 +11,8 @@
     <top>
         <HBox spacing="10" alignment="CENTER_LEFT">
             <Label text="Program states:"/>
-            <TextField fx:id="stateCount" editable="false" prefColumnCount="4"/>
+            <TextField fx:id="stateCount" editable="false" focusTraversable="false"
+                       prefColumnCount="4"/>
         </HBox>
     </top>
     <center>
