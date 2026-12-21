@@ -2,8 +2,12 @@ package interpreter.model.stmt;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
 import interpreter.model.exp.IExp;
+import interpreter.model.type.IType;
+import interpreter.model.type.StringType;
 import interpreter.model.value.StringValue;
 import java.io.IOException;
 import java.util.Optional;
@@ -26,6 +30,14 @@ public record CloseRFileStmt(IExp exp) implements IStmt {
         }
         fileTable.remove(fileName);
         return Optional.empty();
+    }
+
+    @Override
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+        if (!exp.typecheck(typeEnv).equals(new StringType())) {
+            throw new TypeCheckException("closeRFile: the argument of " + this + " is not a string");
+        }
+        return typeEnv;
     }
 
     @Override
