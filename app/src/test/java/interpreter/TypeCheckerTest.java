@@ -387,9 +387,7 @@ class TypeCheckerTest {
     @Test
     void readFileIntoAnIntegerVariableIsAccepted() throws MyException {
         assertAccepted(
-                seq(
-                        new VarDeclStmt("v", new IntType()),
-                        new ReadFileStmt(str("f.txt"), "v")));
+                seq(new VarDeclStmt("v", new IntType()), new ReadFileStmt(str("f.txt"), "v")));
     }
 
     @Test
@@ -400,9 +398,7 @@ class TypeCheckerTest {
     @Test
     void readFileIntoANonIntegerVariableIsRejected() {
         assertRejected(
-                seq(
-                        new VarDeclStmt("b", new BoolType()),
-                        new ReadFileStmt(str("f.txt"), "b")));
+                seq(new VarDeclStmt("b", new BoolType()), new ReadFileStmt(str("f.txt"), "b")));
     }
 
     @Test
