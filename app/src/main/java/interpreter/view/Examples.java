@@ -28,6 +28,7 @@ import interpreter.model.type.StringType;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
+import java.util.List;
 
 public class Examples {
     // Ex1: int v; v = 2; print(v)
@@ -240,4 +241,8 @@ public class Examples {
                                             new VarDeclStmt("x", new IntType()),
                                             new VarDeclStmt("x", new IntType())),
                                     new PrintStmt(new VarExp("x")))));
+
+    public static List<IStmt> all() {
+        return List.of(EX1, EX2, EX3, EX4, EX5, EX6, EX7, EX8, EX9, EX10, EX11, EX12, EX13, EX14);
+    }
 }
