@@ -207,4 +207,37 @@ public class Examples {
                                     new PrintStmt(new ReadHeapExp(variable("a"))))),
                     new PrintStmt(variable("v")),
                     new PrintStmt(new ReadHeapExp(variable("a"))));
+
+    // Ex12 (ill-typed): int v; v = true
+    public static final IStmt EX12 =
+            new CompStmt(
+                    new VarDeclStmt("v", new IntType()),
+                    new AssignStmt("v", new ValueExp(new BoolValue(true))));
+
+    // Ex13 (ill-typed): int v; if (v < 1) then print(v) else print(true + 1)
+    public static final IStmt EX13 =
+            new CompStmt(
+                    new VarDeclStmt("v", new IntType()),
+                    new IfStmt(
+                            new RelationalExp(
+                                    RelOp.LT, new VarExp("v"), new ValueExp(new IntValue(1))),
+                            new PrintStmt(new VarExp("v")),
+                            new PrintStmt(
+                                    new ArithExp(
+                                            ArithOp.ADD,
+                                            new ValueExp(new BoolValue(true)),
+                                            new ValueExp(new IntValue(1))))));
+
+    // Ex14 (ill-typed): bool c; c = true; (if c then int x else int x); print(x)
+    public static final IStmt EX14 =
+            new CompStmt(
+                    new VarDeclStmt("c", new BoolType()),
+                    new CompStmt(
+                            new AssignStmt("c", new ValueExp(new BoolValue(true))),
+                            new CompStmt(
+                                    new IfStmt(
+                                            new VarExp("c"),
+                                            new VarDeclStmt("x", new IntType()),
+                                            new VarDeclStmt("x", new IntType())),
+                                    new PrintStmt(new VarExp("x")))));
 }
